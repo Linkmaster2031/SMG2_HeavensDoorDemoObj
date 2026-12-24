@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/MapObj/MapObjActor.h"
+class StageEffect;
 
 class HeavensDoorDemoObj : public MapObjActor {
 public:

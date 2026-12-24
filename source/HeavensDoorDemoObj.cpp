@@ -1,5 +1,4 @@
 #include "HeavensDoorDemoObj.h"
-#include "StageEffectDataTable.h"
 #include "Game/Util/NerveUtil.h"
 #include "Game/MapObj/MapObjActorInitInfo.h"
 #include "Game/Util.h"
@@ -8,6 +7,16 @@
 #include "Game/Util/LiveActorUtil.h"
 #include "Game/Util/ObjUtil.h"
 #include "Game/Util/SoundUtil.h"
+extern "C" {
+    StageEffect* __kAutoMap_80310960(LiveActor*, const char*); //tryStageEffectStart__Q22MR11StageEffectFP9LiveActorPCc=0x80310960
+
+   
+    StageEffect* __kAutoMap_803109D0(LiveActor*, const char*); //tryStageEffectMoving__Q22MR11StageEffectFP9LiveActorPCc=0x803109D0
+
+   
+    StageEffect* __kAutoMap_80310B70(LiveActor*, const char*); //tryStageEffectStop__Q22MR11StageEffectFP9LiveActorPCc=0x80310B70
+
+};
 #define GET_NERVE(cls, nerve) (&Nrv##cls::nerve::sInstance)
 
 namespace NrvHeavensDoorDemoObj {
@@ -24,15 +33,15 @@ void HeavensDoorDemoObj::init(const JMapInfoIter& rIter) {
     MapObjActor::init(rIter);
     MapObjActorInitInfo info;
     MapObjActorUtil::setupInitInfoSimpleMapObj(&info);
-    if (MapObjActor::isObjectName("HeavensDoorInsideCage") || MapObjActor::isObjectName("HeavensDoorAppearStepA")) {
+    if (MapObjActor::isName("HeavensDoorInsideCage") || MapObjActor::isObjectName("HeavensDoorAppearStepA")) {
         info.setupProjmapMtx(false, false);
     }
-    if (MapObjActor::isObjectName("HeavensDoorAppearStepA")) {
+    if (MapObjActor::isName("HeavensDoorAppearStepA")) {
         info.setupNerve(GET_NERVE(HeavensDoorDemoObj, HeavensDoorDemoObjNrvAppear));
     } else {
         info.setupNerve(GET_NERVE(HeavensDoorDemoObj, HeavensDoorDemoObjNrvWait));
     }
-    MapObjActorUtil::setupInitInfoTypical(&info, mObjectName);
+    MapObjActorUtil::setupInitInfoTypical(&info, mName);
     MapObjActor::initialize(rIter, info);
     if (MapObjActor::isObjectName("HeavensDoorInsidePlanetPartsA")) {
         MR::registerDemoSimpleCastAll(this);
@@ -47,46 +56,46 @@ void HeavensDoorDemoObj::init(const JMapInfoIter& rIter) {
 
 void HeavensDoorDemoObj::exeAppear() {
     if (MR::isFirstStep(this)) {
-        MR::startAllAnim(this, "Appear");
-        MR::StageEffect::tryStageEffectStart(this, mObjectName);
-        MR::StageEffect::shakeCameraMoving(this, mObjectName);
+        MR::tryStartAllAnim(this, "Appear");
+        MR::StageEffect::tryStageEffectStart(this, mName);
+        MR::StageEffect::shakeCameraMoving(this, mName);
         if (MapObjActor::isObjectName("HeavensDoorAppearStepA")) {
             MR::startStageBGM("MBGM_GALAXY_24", false);
             MR::startSubBGM("BGM_APPEAR_HD_TOWER", false);
         }
     }
-    MR::StageEffect::tryStageEffectMoving(this, mObjectName);
+    MR::StageEffect::tryStageEffectMoving(this, mName);
     if (MR::isBtkStopped(this)) {
-        MR::StageEffect::tryStageEffectStop(this, mObjectName);
-        MR::StageEffect::stopShakingCameraMoving(this, mObjectName);
+        MR::StageEffect::tryStageEffectStop(this, mName);
+        MR::StageEffect::stopShakingCameraMoving(this, mName);
         setNerve(GET_NERVE(HeavensDoorDemoObj, HeavensDoorDemoObjNrvWait));
     }
 }
 
 void HeavensDoorDemoObj::exeWait() {
     if (MapObjActor::isObjectName("HeavensDoorInsidePlanetPartsA")) {
-        MR::startLevelSound(this, "SE_OJ_LV_HD_INSIDE_SUN_WORK");
+        MR::startSound(this, "SE_OJ_LV_HD_INSIDE_SUN_WORK");
     }
 }
 
 void HeavensDoorDemoObj::exeVanish() {
     if (MR::isFirstStep(this)) {
-        MR::startAllAnim(this, "Move");
+        MR::tryStartAllAnim(this, "Move");
         if (MapObjActor::isObjectName("HeavensDoorInsideCage")) {
             MR::emitEffect(this, "Break");
         }
-        MR::StageEffect::tryStageEffectStart(this, mObjectName);
+        MR::StageEffect::tryStageEffectStart(this, mName);
         if (MapObjActor::isObjectName("HeavensDoorInsidePlanetPartsA")) {
             MR::stopStageBGM(75);
         }
     }
-    MR::StageEffect::tryStageEffectMoving(this, mObjectName);
+    MR::StageEffect::tryStageEffectMoving(this, mName);
     if (MR::isBtkStopped(this)) {
         if (MapObjActor::isObjectName("HeavensDoorInsidePlanetPartsA")) {
             MR::startStageBGM("STM_STAR_EXIST_2", false);
         }
-        MR::StageEffect::tryStageEffectStop(this, mObjectName);
-        MR::StageEffect::stopShakingCameraMoving(this, mObjectName);
+        MR::StageEffect::tryStageEffectStop(this, mName);
+        MR::StageEffect::stopShakingCameraMoving(this, mName);
         kill();
     }
 }
@@ -111,6 +120,6 @@ void HeavensDoorDemoObj::connectToScene(const MapObjActorInitInfo& info) {
 }
 
 void HeavensDoorDemoObj::startInsideCageDemo() {
-    MR::StageEffect::shakeCameraMoving(this, mObjectName);
+    MR::StageEffect::shakeCameraMoving(this, mName);
     _C4 = true;
 }
