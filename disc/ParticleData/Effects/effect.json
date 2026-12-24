@@ -1,0 +1,69 @@
+[
+    {
+        "GroupName": "HeavensDoorAppearStepA",
+        "UniqueName": "Appear",
+        "EffectName": [
+            "HeavensDoorAppearStepAAppear"
+        ],
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "HeavensDoorInsideCage",
+        "UniqueName": "Break",
+        "EffectName": [
+            "BattleRockCapsuleCageBreak"
+        ],
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "AFTER_IMAGE_EFFECT",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "HeavensDoorInsidePlanetPartsA",
+        "AnimName": [
+            "Move"
+        ],
+        "ContinueAnimEnd": true,
+        "UniqueName": "Open",
+        "EffectName": [
+            "CapsuleCageBreakL"
+        ],
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    }
+]
