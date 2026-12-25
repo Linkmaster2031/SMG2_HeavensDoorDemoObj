@@ -6,6 +6,7 @@
 #include "Game/Util/EffectUtil.h"
 #include "Game/Util/LiveActorUtil.h"
 #include "Game/Util/ObjUtil.h"
+#include "Game/Util/CameraUtil.h"
 #include "Game/Util/SoundUtil.h"
 extern "C" {
     StageEffect* __kAutoMap_80310960(LiveActor*, const char*); //tryStageEffectStart__Q22MR11StageEffectFP9LiveActorPCc=0x80310960
