@@ -9,7 +9,17 @@
     {
       "ProductMapObj": [
         {
-          "Name": "HeavensDoorDemoObj",
+          "Name": "HeavensDoorInsideCage",
+          "Function": "createExtActor<HeavensDoorDemoObj>",
+          "Include": "HeavensDoorDemoObj.h"
+        },
+        {
+          "Name": "HeavensDoorInsidePlanetPartsA",
+          "Function": "createExtActor<HeavensDoorDemoObj>",
+          "Include": "HeavensDoorDemoObj.h"
+        },
+        {
+          "Name": "HeavensDoorAppearStepA",
           "Function": "createExtActor<HeavensDoorDemoObj>",
           "Include": "HeavensDoorDemoObj.h"
         }

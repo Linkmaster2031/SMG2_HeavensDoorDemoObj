@@ -1,21 +1,23 @@
 #pragma once
 
 #include "Game/MapObj/MapObjActor.h"
-class StageEffect;
 
 class HeavensDoorDemoObj : public MapObjActor {
 public:
-    HeavensDoorDemoObj(const char*);
+  HeavensDoorDemoObj(const char *);
 
-    virtual void init(const JMapInfoIter&);
-    virtual void kill();
-    virtual void control();
-    virtual void connectToScene(const MapObjActorInitInfo&);
+  virtual void init(const JMapInfoIter &);
+  virtual void kill();
+  virtual void control();
+  virtual void connectToScene(const MapObjActorInitInfo &);
 
-    void exeAppear();
-    void exeWait();
-    void exeVanish();
-    void startInsideCageDemo();
+  void exeAppear();
+  void exeWait();
+  void exeVanish();
+  void startInsideCageDemo();
 
-    bool _C4;
+  void tryStageEffectStart();
+  void shakeCameraMoving();
+
+  bool _C4;
 };
