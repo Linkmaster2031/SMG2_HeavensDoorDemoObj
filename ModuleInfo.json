@@ -7,7 +7,7 @@
   ],
   "ModuleData": [
     {
-      "ProductMapObj": [
+      "NameObjFactory": [
         {
           "Name": "HeavensDoorInsideCage",
           "Function": "createExtActor<HeavensDoorDemoObj>",
